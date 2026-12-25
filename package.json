@@ -1,0 +1,24 @@
+{
+  "name": "ai-app-check",
+  "version": "1.0.0",
+  "description": "Finds the holes in an AI-built Supabase app, proves each one with a real attack, and shows the repaired app",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "ai-app-check": "check/cli.mjs"
+  },
+  "scripts": {
+    "check:before": "node check/cli.mjs demo/before",
+    "check:after": "node check/cli.mjs demo/after",
+    "attack": "node proof/run.mjs",
+    "report": "node proof/report.mjs",
+    "test": "node --test \"test/*.test.mjs\" \"demo/after/tests/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "stripe": "^23.4.0"
+  }
+}

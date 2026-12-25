@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-built app: check and repair report (example)</title>
+<meta name="description" content="Example report: 10 attacks on an AI-built booking app, before and after the repair.">
+<style>
+:root { --paper:#fcfdfd; --ink:#17211d; --soft:#55635c; --line:#d9e0dc; --good:#0b7a55; --bad:#c8323a; --tint:#f1f5f3; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper:#121816; --ink:#e8eeeb; --soft:#a3b1aa; --line:#2d3833; --good:#4cc495; --bad:#ff8186; --tint:#1a2320; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 56px 24px 80px; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 0 0 16px; text-wrap: balance; }
+h2 { font-size: 25px; line-height: 1.25; margin: 64px 0 12px; }
+h3 { font-size: 18px; line-height: 1.35; margin: 0; }
+p { margin: 0 0 14px; max-width: 66ch; }
+.lead { font-size: 19px; color: var(--soft); }
+.result { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 10px; margin: 32px 0 0; }
+.result div { padding: 22px 24px; }
+.result div + div { border-left: 1px solid var(--line); }
+.result b { display: block; font-size: 42px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+th, td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
+thead th { font-size: 15px; color: var(--soft); }
+tbody th { font-weight: 600; }
+small { display: block; font-size: 15px; font-weight: 400; color: var(--soft); }
+tbody td, thead th { white-space: nowrap; width: 116px; }
+.good { color: var(--good); } .bad { color: var(--bad); font-weight: 600; }
+ol, ul { padding: 0; margin: 20px 0 0; list-style: none; }
+ol li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+ol p { margin: 6px 0 0; }
+.where { color: var(--soft); }
+code { font: 14.5px/1.5 Consolas, monospace; background: var(--tint); padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+.plain li { margin: 0 0 12px; padding-left: 18px; position: relative; }
+.plain li::before { content: "•"; position: absolute; left: 0; color: var(--soft); }
+a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 560px) { .result b { font-size: 34px; } .result div { padding: 16px; } tbody td, thead th { width: 92px; white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1>This booking app looked finished. A stranger could read every invoice.</h1>
+<p class="lead">An example of the report you get when I check and repair an app that was built with AI. The app here is made up: a dog
+grooming salon that takes bookings and payments, with a Supabase database. I left typical mistakes in the first version on purpose.</p>
+
+<div class="result">
+  <div><b class="bad">10 of 10</b> attacks worked before the repair</div>
+  <div><b class="good">0 of 10</b> attacks work after the repair</div>
+</div>
+
+<h2>What a visitor could do</h2>
+<p>Each line was tried for real on a copy of the app, with only what a visitor or a signed-in customer has.</p>
+<table><caption>Attacks before and after the repair</caption>
+<thead><tr><td></td><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">A stranger reads every invoice<small>Names, amounts and dates of all customers are public.</small></th>
+  <td class="bad"><span aria-hidden="true">✕</span> It worked</td><td class="good"><span aria-hidden="true">✓</span> Stopped</td></tr>
+<tr><th scope="row">A stranger marks an invoice as paid<small>Work is done and never paid.</small></th>
+  <td class="bad"><span aria-hidden="true">✕</span> It worked</td><td class="good"><span aria-hidden="true">✓</span> Stopped</td></tr>
+<tr><th scope="row">A stranger downloads the customer list with phone numbers<small>A data leak you may have to report.</small></th>
+  <td class="bad"><span aria-hidden="true">✕</span> It worked</td><td class="good"><span aria-hidden="true">✓</span> Stopped</td></tr>
+<tr><th scope="row">A stranger cancels a booking<small>Empty days, and customers at a closed door.</small></th>
+  <td class="bad"><span aria-hidden="true">✕</span> It worked</td><td class="good"><span aria-hidden="true">✓</span> Stopped</td></tr>
+<tr><th scope="row">One customer reads the bookings of another<small>Customers see where others are, and when.</small></th>
+  <td class="bad"><span aria-hidden="true">✕</span> It worked</td><td class="good"><span aria-hidden="true">✓</span> Stopped</td></tr>
+<tr><th scope="row">One customer deletes the booking of another<small>Bookings disappear, and nobody knows why.</small></th>
+  <td class="bad"><span aria-hidden="true">✕</span> It worked</td><td class="good"><span aria-hidden="true">✓</span> Stopped</td></tr>
+<tr><th scope="row">A customer makes themselves the owner<small>They see and change everything the owner can.</small></th>
+  <td class="bad"><span aria-hidden="true">✕</span> It worked</td><td class="good"><span aria-hidden="true">✓</span> Stopped</td></tr>
+<tr><th scope="row">A customer pays 1 cent<small>Every order can be bought for nothing.</small></th>
+  <td class="bad"><span aria-hidden="true">✕</span> It worked</td><td class="good"><span aria-hidden="true">✓</span> Stopped</td></tr>
+<tr><th scope="row">A stranger sends &quot;this invoice was paid&quot;<small>Orders look paid, and the money never arrives.</small></th>
+  <td class="bad"><span aria-hidden="true">✕</span> It worked</td><td class="good"><span aria-hidden="true">✓</span> Stopped</td></tr>
+<tr><th scope="row">Two customers book the same time<small>Two dogs, one table, one angry customer.</small></th>
+  <td class="bad"><span aria-hidden="true">✕</span> It worked</td><td class="good"><span aria-hidden="true">✓</span> Stopped</td></tr></tbody></table>
+
+<h2>What still works for honest people</h2>
+<p>It is easy to make an app safe by locking everybody out. So the everyday steps were tried on both versions as well.</p>
+<table><caption>Everyday steps before and after the repair</caption>
+<thead><tr><td></td><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">A visitor sees the price list</th>
+  <td class="good"><span aria-hidden="true">✓</span> Works</td><td class="good"><span aria-hidden="true">✓</span> Works</td></tr>
+<tr><th scope="row">A customer books a time and sees it</th>
+  <td class="good"><span aria-hidden="true">✓</span> Works</td><td class="good"><span aria-hidden="true">✓</span> Works</td></tr>
+<tr><th scope="row">A customer changes their phone number</th>
+  <td class="good"><span aria-hidden="true">✓</span> Works</td><td class="good"><span aria-hidden="true">✓</span> Works</td></tr>
+<tr><th scope="row">A customer cancels their own booking</th>
+  <td class="good"><span aria-hidden="true">✓</span> Works</td><td class="good"><span aria-hidden="true">✓</span> Works</td></tr>
+<tr><th scope="row">A customer pays the right price</th>
+  <td class="good"><span aria-hidden="true">✓</span> Works</td><td class="good"><span aria-hidden="true">✓</span> Works</td></tr>
+<tr><th scope="row">A real message from Stripe marks the invoice as paid</th>
+  <td class="good"><span aria-hidden="true">✓</span> Works</td><td class="good"><span aria-hidden="true">✓</span> Works</td></tr>
+<tr><th scope="row">The owner sees all bookings</th>
+  <td class="good"><span aria-hidden="true">✓</span> Works</td><td class="good"><span aria-hidden="true">✓</span> Works</td></tr>
+<tr><th scope="row">The owner sees all customers</th>
+  <td class="good"><span aria-hidden="true">✓</span> Works</td><td class="good"><span aria-hidden="true">✓</span> Works</td></tr></tbody></table>
+
+<h2>The 9 critical holes, and how to close each one</h2>
+<ol><li><h3>Anyone can read or change this table</h3><p class="where"><code>invoices</code></p><p>Turn row level security on, take back the default rights, add one policy per action.</p></li>
+<li><h3>The policy lets everybody through</h3><p class="where"><code>bookings</code></p><p>Compare the owner column with (select auth.uid()).</p></li>
+<li><h3>A user can give themselves more rights</h3><p class="where"><code>profiles</code></p><p>Grant update on the harmless columns only.</p></li>
+<li><h3>This view shows what the tables hide</h3><p class="where"><code>customer_overview</code></p><p>alter view ... set (security_invoker = true)</p></li>
+<li><h3>Visitors who are not signed in can run this function with full rights</h3><p class="where"><code>cancel_booking</code></p><p>Take the right to run it from public and anon, and check the owner inside the function.</p></li>
+<li><h3>Text from a user is shown as HTML</h3><p class="where"><code>src/BookingNote.jsx:2</code></p><p>Show it as text. If it must be HTML, clean it with DOMPurify first.</p></li>
+<li><h3>A secret key is sent to every visitor</h3><p class="where"><code>src/supabase.js:6</code></p><p>Use it on the server only, remove it from the website, and replace the key: it must count as known.</p></li>
+<li><h3>The price comes from the browser</h3><p class="where"><code>supabase/functions/checkout.js:3</code></p><p>Send only the id, and read the price from the database.</p></li>
+<li><h3>Anyone can send &quot;this was paid&quot;</h3><p class="where"><code>supabase/functions/stripe-webhook.js:3</code></p><p>stripe.webhooks.constructEventAsync(body, signature, secret)</p></li></ol>
+
+<p style="margin-top:20px">The double booking is not in this list: reading the code did not show it, trying it did. The database now refuses a second booking for the same time.</p>
+
+<h2>Smaller things, repaired as well</h2>
+<ul class="plain"><li><strong>The function does not fix where it looks for tables</strong> <code>cancel_booking</code><br>Add: set search_path = ''</li>
+<li><strong>The policy asks who you are again for every row</strong> <code>profiles</code><br>Write (select auth.uid()) instead of auth.uid().</li>
+<li><strong>No index on a column that points to another table</strong> <code>bookings, invoices</code><br>create index on the_table (the_column)</li>
+<li><strong>An error is swallowed</strong> <code>src/checkout.js:9</code><br>Tell the user, and record it.</li>
+<li><strong>There are no tests</strong> <code>whole project</code><br>Start with sign-in, payment, and &quot;one customer cannot see another&quot;.</li></ul>
+
+<h2>After the repair</h2>
+<p>The same check finds 0 critical problems and 0 warnings.
+It leaves 1 question for the owner: <code>services</code> can be read by everybody. That is the price list, so the answer here is yes.</p>
+
+<h2>What this check does not tell you</h2>
+<ul class="plain">
+<li>It covers the database rules, payments, keys and the typical mistakes of AI-written code. It is not a full penetration test.</li>
+<li>Settings that live only in a dashboard, such as sign-in, email and backups, are looked at by hand.</li>
+<li>No check can promise that an app has no holes left. It can show which ones were tried, and that is why the list is here.</li>
+</ul>
+<p>The code of the check, the attacks and both versions of the app: <a href="https://github.com/Mirharoon55/ai-app-check">github.com/Mirharoon55/ai-app-check</a></p>
+</main>
+</body>
+</html>
