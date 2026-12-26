@@ -10,7 +10,7 @@ Checks an app that was built with AI (Lovable, Bolt, Cursor, Claude Code) on Sup
 | Everyday steps that work | 8 of 8 | 8 of 8 |
 | Critical findings | 9 | 0 |
 
-The app is made up: a dog grooming salon with bookings and payments. I left typical mistakes in the first version on purpose, so these numbers show how the check and the repair work. They say nothing about how often real apps have these mistakes.
+The app is made up: a dog grooming salon with bookings and payments. I left typical mistakes in the first version on purpose, so these numbers show how the check and the repair work. They say nothing about how often real apps have these mistakes. The salon started before Supabase changed its default rights (see below), like every project from before May 2026.
 
 ## Try it
 
@@ -32,6 +32,8 @@ The check reads your files and loads your migrations into a database in memory. 
 - **Code:** secret keys in the website or in the code, a price that comes from the browser, payment messages without a signature check, user text shown as HTML, swallowed errors, no tests.
 
 It looks at the database after all migrations have run, so a hole that a later migration closes is not reported.
+
+**Old and new tables:** since 30 October 2026, Supabase [no longer opens new tables to the browser by itself](https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically). Tables from before keep their open rights. The check reads the date in the migration's file name and treats each table the right way. If your project started after 30 May 2026 it may have been closed from the first day: add `--closed-by-default`.
 
 ## What is in here
 

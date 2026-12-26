@@ -29,14 +29,30 @@ const SUPABASE = `
   alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 `;
 
-export async function openProject(folder) {
+// Since 30 October 2026 a new table is closed until a migration grants it. Tables from before stay open.
+// Projects started from 30 May 2026 on can have this from their first table: { closedByDefault: true }.
+// https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically
+const CLOSED_SINCE = '20261030';
+const CLOSE_NEW_TABLES = `
+  alter default privileges in schema public revoke select, insert, update, delete on tables from anon, authenticated, service_role;
+  alter default privileges in schema public revoke usage, select on sequences from anon, authenticated, service_role;
+`;
+// Supabase names a migration after its time: 20261104093000_add_reviews.sql
+const isAfterTheChange = (file) => /^\d{14}_/.test(file) && file.slice(0, 8) >= CLOSED_SINCE;
+
+export async function openProject(folder, { closedByDefault = false } = {}) {
   const pg = await PGlite.create();
   await pg.exec(SUPABASE);
 
   const dir = join(folder, 'supabase', 'migrations');
   const files = (await readdir(dir).catch(() => [])).filter((f) => f.endsWith('.sql')).sort();
   const notLoaded = [];
+  let closed = false;
   for (const file of files) {
+    if (!closed && (closedByDefault || isAfterTheChange(file))) {
+      await pg.exec(CLOSE_NEW_TABLES);
+      closed = true;
+    }
     try {
       await pg.transaction(async (tx) => tx.exec(await readFile(join(dir, file), 'utf8')));
     } catch (error) {

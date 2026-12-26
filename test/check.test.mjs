@@ -9,14 +9,14 @@ import { check } from '../check/cli.mjs';
 const demo = (version) => fileURLToPath(new URL(`../demo/${version}`, import.meta.url));
 const ids = (findings) => findings.map((f) => f.id).sort();
 
-async function checkFiles(t, files) {
+async function checkFiles(t, files, options) {
   const folder = await mkdtemp(join(tmpdir(), 'ai-app-check-'));
   t.after(() => rm(folder, { recursive: true, force: true }));
   for (const [name, text] of Object.entries(files)) {
     await mkdir(dirname(join(folder, name)), { recursive: true });
     await writeFile(join(folder, name), text);
   }
-  return check(folder);
+  return check(folder, options);
 }
 
 test('the weak app: every planted hole is found', async () => {
@@ -27,6 +27,22 @@ test('the weak app: every planted hole is found', async () => {
 
 test('the repaired app: only the public price list is left to look at', async () => {
   assert.deepEqual(ids(await check(demo('after'))), ['public-read']);
+});
+
+test('new tables are closed since 30 October 2026, older ones stay open', async (t) => {
+  const table = (name) => `create table ${name} (id int primary key);`;
+  const open = async (files, options) => (await checkFiles(t, files, options)).filter((f) => f.id === 'table-open').map((f) => f.where).sort();
+  const dir = 'supabase/migrations/';
+
+  assert.deepEqual(await open({
+    [`${dir}20261029120000_a.sql`]: table('before_the_change'),
+    [`${dir}20261030120000_b.sql`]: table('after_the_change'),
+    [`${dir}20261101120000_c.sql`]: `${table('granted_by_hand')} grant select on granted_by_hand to anon;`,
+  }), ['before_the_change', 'granted_by_hand']);
+
+  const noDate = { [`${dir}001_init.sql`]: table('notes') };
+  assert.deepEqual(await open(noDate), ['notes']);
+  assert.deepEqual(await open(noDate, { closedByDefault: true }), []);
 });
 
 test('harmless code is not reported', async (t) => {
