@@ -30,8 +30,17 @@ const page = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI-built app: check and repair report (example)</title>
-<meta name="description" content="Example report: ${attacks.length} attacks on an AI-built booking app, before and after the repair.">
+<title>Is your AI-built app safe? A Supabase app checked and repaired</title>
+<meta name="description" content="Example report: ${attacks.length} attacks on a booking app built with AI on Supabase, what each one got, and the result after the repair.">
+<link rel="canonical" href="https://mirharoon55.github.io/ai-app-check/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mirharoon55.github.io/ai-app-check/">
+<meta property="og:title" content="Is your AI-built app safe? A Supabase app checked and repaired">
+<meta property="og:description" content="Example report: ${attacks.length} attacks on a booking app built with AI on Supabase, what each one got, and the result after the repair.">
+<meta property="og:image" content="https://mirharoon55.github.io/previews/ai-app-check.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root { --paper:#fcfdfd; --ink:#17211d; --soft:#55635c; --line:#d9e0dc; --good:#0b7a55; --bad:#c8323a; --tint:#f1f5f3; color-scheme: light; }
 @media (prefers-color-scheme: dark) {
